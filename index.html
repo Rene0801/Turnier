@@ -168,7 +168,6 @@
       text-transform: uppercase;
     }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .center { text-align: center; }
 
     .match-row {
       display: grid;
@@ -220,7 +219,7 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <img src="USV.png" alt="Logo" class="logo-img" />
+      <img src="NZ MKT Logo.jpg" alt="Logo" class="logo-img" />
       <div>
         Turnierplaner
         <span class="sub">Gruppenphase · Automatische Tabelle · Kreuzspiele</span>
@@ -233,7 +232,6 @@
 <div class="container">
   <div id="banner" class="banner"></div>
 
-  <!-- Turnier auswählen oder neu erstellen -->
   <div class="card">
     <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:end; margin-bottom:14px;">
       <div style="flex:1; min-width:240px;">
@@ -279,7 +277,6 @@
   </div>
 
   <div id="workspace" style="display:none;">
-    <!-- Mannschaften eintragen -->
     <div class="card">
       <h3 style="margin-top:0; color:var(--navy);">👥 Mannschaften eintragen</h3>
       <div class="form-grid">
@@ -294,7 +291,7 @@
             <option value="B">Gruppe B</option>
           </select>
         </div>
-        <div style="display:flex; align-items:end; gap:8px;">
+        <div style="display:flex; align-items:end; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary" onclick="addTeam()">➕ Team hinzufügen</button>
           <button class="btn btn-navy" onclick="generateGroupMatches()">📅 Spielplan erzeugen</button>
         </div>
@@ -302,13 +299,11 @@
       <div id="teamsChips" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"></div>
     </div>
 
-    <!-- Automatische Tabellen -->
     <div class="card">
       <h3 style="margin-top:0; color:var(--navy);">🏆 Automatische Platzierung (Tabellen)</h3>
       <div id="standingsGrid" class="grid-2"></div>
     </div>
 
-    <!-- Gruppenspiele & Ergebnisse -->
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
         <h3 style="margin:0; color:var(--navy);">⚽ Gruppenspiele & Ergebnisse</h3>
@@ -317,7 +312,6 @@
       <div id="groupMatchesContainer"></div>
     </div>
 
-    <!-- Kreuzspiele / Finalrunde -->
     <div class="card">
       <h3 style="margin-top:0; color:var(--navy);">🥇 Kreuzspiele & Platzierungsspiele</h3>
       <div id="knockoutContainer"></div>
@@ -340,13 +334,7 @@
 
   function todayStr() {
     const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
-
-  async function sb(path, method = "GET", body = null, prefer = null) {
-    const headers = {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }  async function sb(path, method = "GET", body = null, prefer = null) { const headers = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
       "Content-Type": "application/json"
     };
     if (prefer) headers.Prefer = prefer;
@@ -355,7 +343,7 @@
       headers,
       body: body ? JSON.stringify(body) : null
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}:${await res.text()}`);
     const txt = await res.text();
     return txt ? JSON.parse(txt) : null;
   }
@@ -387,55 +375,9 @@
       return;
     }
     sel.innerHTML = tournaments.map(t =>
-      `<option value="${esc(t.id)}" ${t.id === activeId ? "selected" : ""}>${esc(t.name)} (${esc(t.tournament_date)})</option>`
-    ).join("");
-  }
-
-  function selectTournament(id) {
-    activeId = id || null;
-    renderWorkspace();
-  }
-
-  async function createTournament() {
-    const name = document.getElementById("newTName").value.trim();
-    const tDate = document.getElementById("newTDate").value || todayStr();
-    const pitch = document.getElementById("newTPitch").value;
-    const groupCount = Number(document.getElementById("newTGroups").value) || 2;
-
-    if (!name) return showBanner("warn", "Bitte einen Turniernamen eingeben.");
-
-    const row = {
-      id: "t_" + Date.now(),
-      name,
-      tournament_date: tDate,
-      pitch,
-      group_count: groupCount,
-      win_pts: 3,
-      draw_pts: 1,
-      loss_pts: 0,
-      teams: [],
-      group_matches: [],
-      knockout_matches: [],
-      created_by: "Turnierleitung"
-    };
-
-    try {
-      await sb("tournaments", "POST", row, "return=minimal");
-      tournaments.unshift(row);
-      activeId = row.id;
-      document.getElementById("newTName").value = "";
-      renderSelector();
-      renderWorkspace();
-      showBanner("ok", `Turnier „${name}“ angelegt.`);
+      `<option value="${esc(t.id)}" ${t.id === activeId ? "selected" : ""}>${esc(t.name)} (${esc(t.tournament_date)})</option>` ).join(""); }  function selectTournament(id) { activeId = id \vert{}\vert{} null; renderWorkspace(); }  async function createTournament() { const name = document.getElementById("newTName").value.trim(); const tDate = document.getElementById("newTDate").value \vert{}\vert{} todayStr(); const pitch = document.getElementById("newTPitch").value; const groupCount = Number(document.getElementById("newTGroups").value) \vert{}\vert{} 2;  if (!name) return showBanner("warn", "Bitte einen Turniernamen eingeben.");  const row = { id: "t_" + Date.now(), name, tournament_date: tDate, pitch, group_count: groupCount, win_pts: 3, draw_pts: 1, loss_pts: 0, teams: [], group_matches: [], knockout_matches: [], created_by: "Turnierleitung" };  try { await sb("tournaments", "POST", row, "return=minimal"); tournaments.unshift(row); activeId = row.id; document.getElementById("newTName").value = ""; renderSelector(); renderWorkspace(); showBanner("ok", `Turnier „${name}“ angelegt.`);
     } catch (e) {
-      showBanner("err", `Speichern fehlgeschlagen: ${e.message}`);
-    }
-  }
-
-  async function deleteCurrentTournament() {
-    const t = currentTournament();
-    if (!t) return;
-    if (!confirm(`Turnier „${t.name}“ wirklich löschen?`)) return;
+      showBanner("err", `Speichern fehlgeschlagen: ${e.message}`); } }  async function deleteCurrentTournament() { const t = currentTournament(); if (!t) return; if (!confirm(`Turnier „${t.name}“ wirklich löschen?`)) return;
     try {
       await sb(`tournaments?id=eq.${encodeURIComponent(t.id)}`, "DELETE", null, "return=minimal");
       tournaments = tournaments.filter(x => x.id !== t.id);
@@ -444,13 +386,7 @@
       renderWorkspace();
       showBanner("ok", "Turnier gelöscht.");
     } catch (e) {
-      showBanner("err", `Löschen fehlgeschlagen: ${e.message}`);
-    }
-  }
-
-  async function persistTournament(t) {
-    await sb(
-      `tournaments?id=eq.${encodeURIComponent(t.id)}`,
+      showBanner("err", `Löschen fehlgeschlagen: ${e.message}`); } }  async function persistTournament(t) { await sb( `tournaments?id=eq.${encodeURIComponent(t.id)}`,
       "PATCH",
       {
         teams: t.teams,
@@ -488,48 +424,7 @@
       await persistTournament(t);
       renderWorkspace();
     } catch (e) {
-      showBanner("err", `Team konnte nicht entfernt werden: ${e.message}`);
-    }
-  }
-
-  function buildRoundRobin(teams, group) {
-    const list = teams.filter(tm => tm.group === group);
-    const matches = [];
-    for (let i = 0; i < list.length; i++) {
-      for (let j = i + 1; j < list.length; j++) {
-        matches.push({
-          id: `gm_${group}_${i}_${j}_${Date.now()}`,
-          group,
-          homeId: list[i].id,
-          awayId: list[j].id,
-          homeGoals: null,
-          awayGoals: null
-        });
-      }
-    }
-    return matches;
-  }
-
-  async function generateGroupMatches() {
-    const t = currentTournament();
-    if (!t) return;
-    const teams = t.teams || [];
-    if (teams.length < 2) return showBanner("warn", "Bitte mindestens 2 Mannschaften eintragen.");
-
-    const hasResults = (t.group_matches || []).some(m => m.homeGoals !== null && m.awayGoals !== null);
-    if (hasResults && !confirm("Bestehende Gruppenergebnisse werden durch einen neuen Spielplan überschrieben. Fortfahren?")) return;
-
-    t.group_matches = t.group_count === 1
-      ? buildRoundRobin(teams, "A")
-      : [...buildRoundRobin(teams, "A"), ...buildRoundRobin(teams, "B")];
-    t.knockout_matches = [];
-
-    try {
-      await persistTournament(t);
-      renderWorkspace();
-      showBanner("ok", "Gruppenspielplan erstellt.");
-    } catch (e) {
-      showBanner("err", `Fehler: ${e.message}`);
+      showBanner("err", `Team konnte nicht entfernt werden: ${e.message}`); } }  function buildRoundRobin(teams, group) { const list = teams.filter(tm => tm.group === group).slice(); if (list.length < 2) return [];  const BYE = { id: "__BYE__", name: "Spielfrei" }; if (list.length \% 2 === 1) list.push(BYE);  const n = list.length; const rounds = n - 1; const half = n / 2; const pool = list.slice(); const matches = []; let matchCounter = 0;  for (let r = 0; r < rounds; r++) { for (let i = 0; i < half; i++) { const t1 = pool[i]; const t2 = pool[n - 1 - i]; if (t1.id === "__BYE__" \vert{}\vert{} t2.id === "__BYE__") continue;  const swap = (r + i) \% 2 === 1; const home = swap ? t2 : t1; const away = swap ? t1 : t2;  matches.push({ id: `gm_${group}_r${r + 1}_${matchCounter++}_${Date.now()}`, group, round: r + 1, homeId: home.id, awayId: away.id, homeGoals: null, awayGoals: null }); }  const fixed = pool[0]; const rest = pool.slice(1); rest.unshift(rest.pop()); pool.splice(0, pool.length, fixed, ...rest); }  return matches; }  function interleaveGroupMatches(matchesA, matchesB) { const byRoundA = new Map(); const byRoundB = new Map();  matchesA.forEach(m => { const k = m.round \vert{}\vert{} 1; if (!byRoundA.has(k)) byRoundA.set(k, []); byRoundA.get(k).push(m); }); matchesB.forEach(m => { const k = m.round \vert{}\vert{} 1; if (!byRoundB.has(k)) byRoundB.set(k, []); byRoundB.get(k).push(m); });  const maxRound = Math.max(0, ...byRoundA.keys(), ...byRoundB.keys()); const combined = []; for (let r = 1; r <= maxRound; r++) { if (byRoundA.has(r)) combined.push(...byRoundA.get(r)); if (byRoundB.has(r)) combined.push(...byRoundB.get(r)); } return combined; }  async function generateGroupMatches() { const t = currentTournament(); if (!t) return; const teams = t.teams \vert{}\vert{} []; if (teams.length < 2) return showBanner("warn", "Bitte mindestens 2 Mannschaften eintragen.");  const hasResults = (t.group_matches \vert{}\vert{} []).some(m => m.homeGoals !== null && m.awayGoals !== null); if (hasResults && !confirm("Bestehende Gruppenergebnisse werden durch einen neuen Spielplan überschrieben. Fortfahren?")) return;  if (t.group_count === 1) { t.group_matches = buildRoundRobin(teams, "A"); } else { const matchesA = buildRoundRobin(teams, "A"); const matchesB = buildRoundRobin(teams, "B"); t.group_matches = interleaveGroupMatches(matchesA, matchesB); } t.knockout_matches = [];  try { await persistTournament(t); renderWorkspace(); showBanner("ok", "Abwechslungsreicher Gruppenspielplan erstellt."); } catch (e) { showBanner("err", `Fehler: ${e.message}`);
     }
   }
 
@@ -589,203 +484,4 @@
       await persistTournament(t);
       renderStandings(t);
     } catch (e) {
-      showBanner("err", `Ergebnis konnte nicht gespeichert werden: ${e.message}`);
-    }
-  }
-
-  async function generateKnockoutMatches() {
-    const t = currentTournament();
-    if (!t) return;
-
-    let sf1, sf2;
-    if (t.group_count === 2) {
-      const tabA = computeStandings(t, "A");
-      const tabB = computeStandings(t, "B");
-      if (tabA.length < 2 || tabB.length < 2) {
-        return showBanner("warn", "Für Kreuzspiele (A vs. B) werden in Gruppe A und B je mindestens 2 Teams benötigt.");
-      }
-      sf1 = { id: "ko_sf1", label: "Kreuzspiel 1 (Halbfinale)", homeId: tabA[0].team.id, awayId: tabB[1].team.id, homeGoals: null, awayGoals: null };
-      sf2 = { id: "ko_sf2", label: "Kreuzspiel 2 (Halbfinale)", homeId: tabB[0].team.id, awayId: tabA[1].team.id, homeGoals: null, awayGoals: null };
-    } else {
-      const tabA = computeStandings(t, "A");
-      if (tabA.length < 4) {
-        return showBanner("warn", "Für das Top-4-Halbfinale werden mindestens 4 Teams benötigt.");
-      }
-      sf1 = { id: "ko_sf1", label: "Halbfinale 1 (1. vs 4.)", homeId: tabA[0].team.id, awayId: tabA[3].team.id, homeGoals: null, awayGoals: null };
-      sf2 = { id: "ko_sf2", label: "Halbfinale 2 (2. vs 3.)", homeId: tabA[1].team.id, awayId: tabA[2].team.id, homeGoals: null, awayGoals: null };
-    }
-
-    t.knockout_matches = [
-      sf1,
-      sf2,
-      { id: "ko_3rd", label: "Spiel um Platz 3", homeId: null, awayId: null, homeGoals: null, awayGoals: null, fromLosers: ["ko_sf1", "ko_sf2"] },
-      { id: "ko_final", label: "Finale", homeId: null, awayId: null, homeGoals: null, awayGoals: null, fromWinners: ["ko_sf1", "ko_sf2"] }
-    ];
-
-    try {
-      await persistTournament(t);
-      renderKnockout(t);
-      showBanner("ok", "Kreuzspiele aus der aktuellen Tabelle erstellt.");
-    } catch (e) {
-      showBanner("err", `Fehler: ${e.message}`);
-    }
-  }
-
-  function resolveKnockoutParticipants(t) {
-    const ko = t.knockout_matches || [];
-    const byId = Object.fromEntries(ko.map(m => [m.id, m]));
-
-    const outcome = (matchId, winner) => {
-      const m = byId[matchId];
-      if (!m || m.homeGoals === null || m.awayGoals === null) return null;
-      const hg = Number(m.homeGoals), ag = Number(m.awayGoals);
-      if (hg === ag) return null;
-      if (winner) return hg > ag ? m.homeId : m.awayId;
-      return hg < ag ? m.homeId : m.awayId;
-    };
-
-    ko.forEach(m => {
-      if (m.fromLosers) {
-        m.homeId = outcome(m.fromLosers[0], false);
-        m.awayId = outcome(m.fromLosers[1], false);
-      }
-      if (m.fromWinners) {
-        m.homeId = outcome(m.fromWinners[0], true);
-        m.awayId = outcome(m.fromWinners[1], true);
-      }
-    });
-  }
-
-  async function updateKoScore(matchId, side, rawVal) {
-    const t = currentTournament();
-    if (!t) return;
-    const m = (t.knockout_matches || []).find(x => x.id === matchId);
-    if (!m) return;
-
-    const val = rawVal === "" ? null : Math.max(0, parseInt(rawVal, 10));
-    if (side === "home") m.homeGoals = Number.isNaN(val) ? null : val;
-    else m.awayGoals = Number.isNaN(val) ? null : val;
-
-    resolveKnockoutParticipants(t);
-
-    try {
-      await persistTournament(t);
-      renderKnockout(t);
-    } catch (e) {
-      showBanner("err", `Fehler: ${e.message}`);
-    }
-  }
-
-  function teamName(t, id) {
-    if (!id) return " Offen";
-    return (t.teams || []).find(tm => tm.id === id)?.name || "Team";
-  }
-
-  function renderWorkspace() {
-    const t = currentTournament();
-    const ws = document.getElementById("workspace");
-    if (!t) {
-      ws.style.display = "none";
-      return;
-    }
-    ws.style.display = "block";
-    document.getElementById("teamGroupWrap").style.display = t.group_count === 1 ? "none" : "block";
-
-    const chips = document.getElementById("teamsChips");
-    chips.innerHTML = (t.teams || []).map(tm =>
-      `<span class="pill">${t.group_count === 2 ? `Gr. ${esc(tm.group)} · ` : ""}${esc(tm.name)} <button style="border:none;background:none;color:#dc2626;cursor:pointer;font-weight:800;" onclick="removeTeam('${esc(tm.id)}')">×</button></span>`
-    ).join("") || `<span style="color:var(--muted);font-size:0.85rem;">Noch keine Mannschaften eingetragen.</span>`;
-
-    renderStandings(t);
-    renderGroupMatches(t);
-    renderKnockout(t);
-  }
-
-  function renderStandings(t) {
-    const groups = t.group_count === 1 ? ["A"] : ["A", "B"];
-    const grid = document.getElementById("standingsGrid");
-    grid.innerHTML = groups.map(g => {
-      const rows = computeStandings(t, g);
-      return `
-        <div>
-          <h4 style="margin:0 0 6px;">${t.group_count === 1 ? "Gesamttabelle" : `Gruppe ${g}`}</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>#</th><th>Team</th><th class="num">Sp</th><th class="num">S</th><th class="num">U</th><th class="num">N</th><th class="num">TD</th><th class="num">Pkt</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.map((r, idx) => `
-                <tr>
-                  <td>${idx + 1}.</td>
-                  <td><strong>${esc(r.team.name)}</strong>${idx < 2 ? `<span class="qual-badge">KO</span>` : ""}</td>
-                  <td class="num">${r.played}</td>
-                  <td class="num">${r.w}</td>
-                  <td class="num">${r.d}</td>
-                  <td class="num">${r.l}</td>
-                  <td class="num">${r.gd > 0 ? `+${r.gd}` : r.gd}</td>
-                  <td class="num"><strong>${r.pts}</strong></td>
-                </tr>
-              `).join("") || `<tr><td colspan="8" style="color:var(--muted);">Keine Teams</td></tr>`}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function renderGroupMatches(t) {
-    const wrap = document.getElementById("groupMatchesContainer");
-    const matches = t.group_matches || [];
-    if (matches.length === 0) {
-      wrap.innerHTML = `<div style="color:var(--muted);">Noch kein Spielplan erzeugt. Klicke oben auf „Spielplan erzeugen“.</div>`;
-      return;
-    }
-
-    wrap.innerHTML = matches.map(m => `
-      <div class="match-row">
-        <div><span class="pill">Gr. ${esc(m.group)}</span> <strong>${esc(teamName(t, m.homeId))}</strong></div>
-        <div class="score-inputs">
-          <input type="number" min="0" value="${m.homeGoals ?? ""}" onchange="updateMatchScore('${esc(m.id)}','home',this.value)" />
-          <span>:</span>
-          <input type="number" min="0" value="${m.awayGoals ?? ""}" onchange="updateMatchScore('${esc(m.id)}','away',this.value)" />
-        </div>
-        <div><strong>${esc(teamName(t, m.awayId))}</strong></div>
-        <span style="font-size:0.75rem;color:var(--muted);">${m.homeGoals !== null && m.awayGoals !== null ? "✔ Gespielt" : "Offen"}</span>
-      </div>
-    `).join("");
-  }
-
-  function renderKnockout(t) {
-    resolveKnockoutParticipants(t);
-    const wrap = document.getElementById("knockoutContainer");
-    const ko = t.knockout_matches || [];
-    if (ko.length === 0) {
-      wrap.innerHTML = `<div style="color:var(--muted);">Noch keine Kreuzspiele erstellt.</div>`;
-      return;
-    }
-
-    wrap.innerHTML = ko.map(m => `
-      <div class="match-row">
-        <div><span class="pill">${esc(m.label)}</span> <strong>${esc(teamName(t, m.homeId))}</strong></div>
-        <div class="score-inputs">
-          <input type="number" min="0" value="${m.homeGoals ?? ""}" onchange="updateKoScore('${esc(m.id)}','home',this.value)" />
-          <span>:</span>
-          <input type="number" min="0" value="${m.awayGoals ?? ""}" onchange="updateKoScore('${esc(m.id)}','away',this.value)" />
-        </div>
-        <div><strong>${esc(teamName(t, m.awayId))}</strong></div>
-        <span style="font-size:0.75rem;color:var(--muted);">${m.homeGoals !== null && m.awayGoals !== null ? "✔ Fertig" : "Wartet"}</span>
-      </div>
-    `).join("");
-  }
-
-  function esc(s) {
-    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
-  document.getElementById("newTDate").value = todayStr();
-  loadTournaments();
-</script>
-</body>
-</html>
+      showBanner("err", `Ergebnis konnte nicht gespeichert werden:
